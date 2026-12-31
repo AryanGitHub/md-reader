@@ -1,0 +1,74 @@
+name: Deploy Book with md-reader
+
+on:
+  workflow_call:
+    inputs:
+      reader_ref:
+        description: "Branch or tag of AryanGitHub/md-reader to use"
+        required: false
+        type: string
+        default: "main"
+      python_version:
+        description: "Python version for MkDocs"
+        required: false
+        type: string
+        default: "3.12"
+      print_size:
+        description: "Override print stylesheet (a4 or legal)"
+        required: false
+        type: string
+        default: ""
+      site_url:
+        description: "Override site_url"
+        required: false
+        type: string
+        default: ""
+      extra_packages:
+        description: "Optional extra pip packages (space-separated)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  NO_MKDOCS_2_WARNING: "1"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout book repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout md-reader engine
+        uses: actions/checkout@v4
+        with:
+          repository: AryanGitHub/md-reader
+          ref: ${{ inputs.reader_ref }}
+          path: _reader_repo
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python_version }}
+
+      - name: Install MkDocs Material
+        run: pip install mkdocs-material ${{ inputs.extra_packages }}
+
+      - name: Prepare staged site
+        run: |
+          args=(--book-dir . --reader-dir _reader_repo --out-dir _build)
+          if [ -n "${{ inputs.print_size }}" ]; then
+            args+=(--print-size "${{ inputs.print_size }}")
+          fi
+          if [ -n "${{ inputs.site_url }}" ]; then
+            args+=(--site-url "${{ inputs.site_url }}")
+          fi
+          python3 _reader_repo/scripts/prepare_site.py "${args[@]}"
+
+      - name: Deploy to GitHub Pages
+        run: mkdocs gh-deploy --config-file _build/mkdocs.yml --force --clean

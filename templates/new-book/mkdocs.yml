@@ -1,0 +1,8 @@
+site_name: My Book Title
+# site_url: https://aryangithub.github.io/my-book/
+# print_size: a4   # Use "legal" for US Legal printing
+
+# Optional: omit `nav:` to auto-generate the sidebar from your folders & H1 headings.
+# nav:
+#   - Overview: index.md
+#   - Chapter 1: 01_intro.md

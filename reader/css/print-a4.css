@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Linux & Bash Cheat Sheets — A4 Print / Obsidian PDF Snippet (210mm x 297mm)
+   Usage:
+     1. Obsidian: Copy to <Vault>/.obsidian/snippets/cheatsheet-a4.css
+        Enable ONLY this snippet in Settings -> Appearance -> CSS snippets,
+        then Export to PDF -> Page size: A4, Margins: Minimum/Default.
+     2. Browser / HTML Print: Link in HTML and print (Ctrl+P) -> Paper: A4.
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 9mm 10mm;
+}
+
+/* Explicit page-break divider used across all cheat-sheet .md files */
+.page-break {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  visibility: hidden;
+}
+
+@media print {
+  .page-break {
+    display: block !important;
+    break-before: page !important;
+    page-break-before: always !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Base typography & page flow (Obsidian + generic HTML) */
+  html,
+  body,
+  .markdown-preview-view,
+  .markdown-rendered {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif !important;
+    font-size: 8.2pt !important;
+    line-height: 1.28 !important;
+    color: #111827 !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  /* Hide Obsidian front-matter/title duplicates if any */
+  .metadata-container,
+  .frontmatter-container {
+    display: none !important;
+  }
+
+  /* Headings */
+  .markdown-preview-view h1,
+  .markdown-rendered h1,
+  h1 {
+    font-size: 13pt !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    border-bottom: 1.5pt solid #1e293b !important;
+    padding-bottom: 2.5pt !important;
+    margin: 0 0 5pt 0 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .markdown-preview-view h2,
+  .markdown-rendered h2,
+  h2 {
+    font-size: 9.8pt !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    background: #f1f5f9 !important;
+    border-left: 3pt solid #334155 !important;
+    padding: 2pt 5pt !important;
+    margin: 6pt 0 3.5pt 0 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .markdown-preview-view h3,
+  .markdown-rendered h3,
+  h3 {
+    font-size: 8.6pt !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin: 4.5pt 0 2pt 0 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .markdown-preview-view h4,
+  .markdown-rendered h4,
+  h4 {
+    font-size: 8.2pt !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
+    margin: 3.5pt 0 1.5pt 0 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Paragraphs & lists */
+  .markdown-preview-view p,
+  .markdown-rendered p,
+  p {
+    margin: 0 0 3.2pt 0 !important;
+  }
+
+  .markdown-preview-view ul,
+  .markdown-preview-view ol,
+  .markdown-rendered ul,
+  .markdown-rendered ol,
+  ul,
+  ol {
+    margin: 1.5pt 0 4pt 0 !important;
+    padding-left: 14pt !important;
+  }
+
+  .markdown-preview-view li,
+  .markdown-rendered li,
+  li {
+    margin: 0.8pt 0 !important;
+  }
+
+  .markdown-preview-view hr,
+  .markdown-rendered hr,
+  hr {
+    border: none !important;
+    border-top: 0.6pt solid #cbd5e1 !important;
+    margin: 4pt 0 !important;
+  }
+
+  /* Blockquotes (Metadata header, Page banners, Memory Hooks, Golden Rules) */
+  .markdown-preview-view blockquote,
+  .markdown-rendered blockquote,
+  blockquote {
+    font-size: 7.8pt !important;
+    line-height: 1.25 !important;
+    background: #f8fafc !important;
+    border-left: 2.5pt solid #475569 !important;
+    border-top: 0.5pt solid #e2e8f0 !important;
+    border-right: 0.5pt solid #e2e8f0 !important;
+    border-bottom: 0.5pt solid #e2e8f0 !important;
+    padding: 3pt 6pt !important;
+    margin: 2.5pt 0 4.5pt 0 !important;
+    color: #1e293b !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .markdown-preview-view blockquote p:last-child,
+  .markdown-rendered blockquote p:last-child,
+  blockquote p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Tables (compact, high-density cheat-sheet grids) */
+  .markdown-preview-view table,
+  .markdown-rendered table,
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 2.5pt 0 5pt 0 !important;
+    font-size: 7.4pt !important;
+    line-height: 1.22 !important;
+    break-inside: auto !important;
+  }
+
+  .markdown-preview-view thead,
+  .markdown-rendered thead,
+  thead {
+    display: table-header-group !important;
+  }
+
+  .markdown-preview-view tr,
+  .markdown-rendered tr,
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .markdown-preview-view th,
+  .markdown-rendered th,
+  th {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    border: 0.6pt solid #94a3b8 !important;
+    padding: 2.2pt 4pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .markdown-preview-view td,
+  .markdown-rendered td,
+  td {
+    border: 0.6pt solid #cbd5e1 !important;
+    padding: 2pt 4pt !important;
+    vertical-align: top !important;
+  }
+
+  .markdown-preview-view tbody tr:nth-child(even) td,
+  .markdown-rendered tbody tr:nth-child(even) td,
+  tbody tr:nth-child(even) td {
+    background: #f8fafc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Inline code & Fenced code blocks */
+  .markdown-preview-view code,
+  .markdown-rendered code,
+  code {
+    font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Consolas, monospace !important;
+    font-size: 7.3pt !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    padding: 0.5pt 2pt !important;
+    border-radius: 1.5pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .markdown-preview-view pre,
+  .markdown-rendered pre,
+  pre {
+    font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Consolas, monospace !important;
+    font-size: 7.2pt !important;
+    line-height: 1.24 !important;
+    background: #f8fafc !important;
+    border: 0.6pt solid #cbd5e1 !important;
+    border-left: 2pt solid #475569 !important;
+    border-radius: 2pt !important;
+    padding: 3.5pt 5pt !important;
+    margin: 2pt 0 4.5pt 0 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .markdown-preview-view pre code,
+  .markdown-rendered pre code,
+  pre code {
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: 7.2pt !important;
+  }
+
+  /* Hide copy buttons inside Obsidian code blocks during print */
+  .copy-code-button {
+    display: none !important;
+  }
+}
