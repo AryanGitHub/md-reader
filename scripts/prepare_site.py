@@ -47,13 +47,6 @@ IGNORED_TOP_FILES = {
     "package-lock.json",
 }
 
-LEGACY_STYLE_FILES = {
-    "cheatsheet-a4.css",
-    "cheatsheet-legal.css",
-    "cheatsheet-screen.css",
-    "sidebar-toggle.js",
-}
-
 
 def natural_key(name: str) -> list[tuple[int, int | str]]:
     """Sort names so numeric prefixes like 2_foo come before 10_bar."""
@@ -561,8 +554,6 @@ def copy_book_content(source_dir: Path, staged_docs: Path) -> None:
                 continue
             if is_top and fname in IGNORED_TOP_FILES:
                 continue
-            if rel_root == Path("styles") and fname in LEGACY_STYLE_FILES:
-                continue
             if is_top and fname.lower().startswith("license"):
                 continue
 
@@ -571,7 +562,7 @@ def copy_book_content(source_dir: Path, staged_docs: Path) -> None:
             dst_file.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src_file, dst_file)
 
-    # Prune empty directories (e.g. legacy styles/ if it only held old reader files)
+    # Prune empty directories left behind after filtering ignored files
     for root, dirnames, filenames in os.walk(staged_docs, topdown=False):
         p = Path(root)
         if p != staged_docs and not any(p.iterdir()):
@@ -647,14 +638,14 @@ def main() -> None:
     print_css = f"_reader/css/print-{print_size}.css"
     extra_css = ["_reader/css/reader-screen.css", print_css]
     for item in book_cfg.get("extra_css") or []:
-        if Path(item).name in LEGACY_STYLE_FILES or item in extra_css:
+        if item in extra_css:
             continue
         extra_css.append(item)
     merged["extra_css"] = extra_css
 
     extra_js = ["_reader/js/reader.js"]
     for item in book_cfg.get("extra_javascript") or []:
-        if Path(item).name in LEGACY_STYLE_FILES or item in extra_js:
+        if item in extra_js:
             continue
         extra_js.append(item)
     merged["extra_javascript"] = extra_js

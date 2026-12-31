@@ -1,10 +1,7 @@
 (function () {
   var STORAGE_KEY = "reader-hide-nav";
-  var LEGACY_STORAGE_KEY = "cheatsheets-hide-nav";
   var FONT_SCALE_KEY = "reader-font-scale";
-  var LEGACY_FONT_SCALE_KEY = "cheatsheets-font-scale";
   var WIDE_KEY = "reader-wide-mode";
-  var LEGACY_WIDE_KEY = "cheatsheets-wide-mode";
   var WIDE_CLASS = "reading-wide";
   var FONT_SCALES = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
   var DEFAULT_SCALE_IDX = 2;
@@ -74,7 +71,7 @@
   function applyFontScale(idx, save) {
     fontScaleIdx = Math.max(0, Math.min(FONT_SCALES.length - 1, idx));
     var scale = FONT_SCALES[fontScaleIdx];
-    document.documentElement.style.setProperty("--cs-font-scale", String(scale));
+    document.documentElement.style.setProperty("--reader-font-scale", String(scale));
     if (save) {
       try {
         localStorage.setItem(FONT_SCALE_KEY, String(scale));
@@ -107,24 +104,15 @@
     }
   }
 
-  function readSetting(key, legacyKey) {
-    try {
-      var val = localStorage.getItem(key);
-      if (val !== null) return val;
-      if (legacyKey) return localStorage.getItem(legacyKey);
-    } catch (_) {}
-    return null;
-  }
-
   function restoreState() {
     try {
-      if (readSetting(STORAGE_KEY, LEGACY_STORAGE_KEY) === "1") {
+      if (localStorage.getItem(STORAGE_KEY) === "1") {
         document.documentElement.classList.add(CLASS_NAME);
       }
-      if (readSetting(WIDE_KEY, LEGACY_WIDE_KEY) === "1") {
+      if (localStorage.getItem(WIDE_KEY) === "1") {
         document.documentElement.classList.add(WIDE_CLASS);
       }
-      var savedScale = parseFloat(readSetting(FONT_SCALE_KEY, LEGACY_FONT_SCALE_KEY));
+      var savedScale = parseFloat(localStorage.getItem(FONT_SCALE_KEY));
       if (!isNaN(savedScale)) {
         var found = FONT_SCALES.indexOf(savedScale);
         if (found !== -1) fontScaleIdx = found;

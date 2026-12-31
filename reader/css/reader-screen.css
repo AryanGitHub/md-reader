@@ -11,11 +11,11 @@
 
   /* User-adjustable reading font scale (A- / A+) */
   :root {
-    --cs-font-scale: 1;
+    --reader-font-scale: 1;
   }
 
   .md-content .md-typeset {
-    font-size: calc(0.8rem * var(--cs-font-scale, 1));
+    font-size: calc(0.8rem * var(--reader-font-scale, 1));
     line-height: 1.65;
   }
 
@@ -87,7 +87,7 @@
     margin-top: 1.75em;
     margin-bottom: 0.65em;
     padding: 0.28em 0.6em;
-    background-color: var(--cs-h2-bg);
+    background-color: var(--reader-h2-bg);
     border-left: 3.5px solid var(--md-accent-fg-color);
     border-bottom: none;
     border-radius: 0 0.25rem 0.25rem 0;
@@ -114,7 +114,7 @@
 
   /* Slightly larger, easier-to-scan tables with subtle striping */
   .md-typeset table:not([class]) {
-    font-size: calc(0.76rem * var(--cs-font-scale, 1));
+    font-size: calc(0.76rem * var(--reader-font-scale, 1));
     line-height: 1.45;
   }
 
@@ -139,7 +139,7 @@
   }
 
   .md-content .md-typeset table:not([class]) tbody tr:hover {
-    background-color: var(--cs-toc-active-bg);
+    background-color: var(--reader-toc-active-bg);
   }
 
   /* Better breathing room for inline code inside prose & tables */
@@ -152,7 +152,7 @@
   .md-content .md-typeset div[class*="language-"].highlight {
     position: relative;
     margin: 0.9rem 0;
-    border: 1px solid var(--cs-panel-border);
+    border: 1px solid var(--reader-panel-border);
     border-radius: 0.38rem;
     overflow: hidden;
   }
@@ -170,8 +170,8 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--md-default-fg-color--light);
-    background-color: var(--cs-h2-bg);
-    border-bottom: 1px solid var(--cs-panel-border);
+    background-color: var(--reader-h2-bg);
+    border-bottom: 1px solid var(--reader-panel-border);
   }
 
   .md-content .md-typeset .language-bash.highlight::before {
@@ -281,11 +281,11 @@
   }
 
   .md-content .md-typeset .highlight code > span[id^="__span-"]:nth-of-type(even) {
-    background-color: var(--cs-code-zebra);
+    background-color: var(--reader-code-zebra);
   }
 
   .md-content .md-typeset .highlight code > span[id^="__span-"]:hover {
-    background-color: var(--cs-code-hover);
+    background-color: var(--reader-code-hover);
     box-shadow: 2.5px 0 0 0 var(--md-accent-fg-color) inset;
   }
 
@@ -304,11 +304,11 @@
     margin: 0.9rem 0;
     padding: 0.65rem 0.9rem;
     color: var(--md-default-fg-color);
-    background-color: var(--cs-callout-bg);
-    border: 1px solid var(--cs-callout-border);
+    background-color: var(--reader-callout-bg);
+    border: 1px solid var(--reader-callout-border);
     border-left: 4px solid var(--md-accent-fg-color);
     border-radius: 0 0.38rem 0.38rem 0;
-    font-size: calc(0.78rem * var(--cs-font-scale, 1));
+    font-size: calc(0.78rem * var(--reader-font-scale, 1));
     line-height: 1.5;
   }
 
@@ -326,20 +326,20 @@
 
   /* Top metadata card directly beneath H1 */
   [dir="ltr"] .md-content .md-typeset h1 + blockquote {
-    background-color: var(--cs-meta-bg);
-    border-color: var(--cs-panel-border);
-    border-left-color: var(--cs-meta-accent);
-    font-size: calc(0.76rem * var(--cs-font-scale, 1));
+    background-color: var(--reader-meta-bg);
+    border-color: var(--reader-panel-border);
+    border-left-color: var(--reader-meta-accent);
+    font-size: calc(0.76rem * var(--reader-font-scale, 1));
     margin-top: 0.5rem;
     margin-bottom: 1.15rem;
   }
 
   /* Subtle printed-page continuation banner directly beneath .page-break */
   [dir="ltr"] .md-content .md-typeset .page-break + blockquote {
-    background-color: var(--cs-meta-bg);
-    border-color: var(--cs-panel-border);
+    background-color: var(--reader-meta-bg);
+    border-color: var(--reader-panel-border);
     border-left: 3px solid var(--md-default-fg-color--light);
-    font-size: calc(0.73rem * var(--cs-font-scale, 1));
+    font-size: calc(0.73rem * var(--reader-font-scale, 1));
     padding: 0.4rem 0.8rem;
     margin-top: 0;
     margin-bottom: 1rem;
@@ -369,33 +369,33 @@
 
   /* Subtle side-panel, heading-banner, callout & TOC colors for light & dark mode */
   [data-md-color-scheme="default"] {
-    --cs-nav-bg: #eef2f6;
-    --cs-toc-bg: #f3f6f9;
-    --cs-h2-bg: #f1f5f9;
-    --cs-meta-bg: #f4f7fa;
-    --cs-meta-accent: #64748b;
-    --cs-callout-bg: rgba(0, 150, 136, 0.08);
-    --cs-callout-border: rgba(0, 150, 136, 0.28);
-    --cs-panel-border: #dbe2ea;
-    --cs-toc-hover: rgba(15, 23, 42, 0.06);
-    --cs-toc-active-bg: rgba(0, 150, 136, 0.12);
-    --cs-code-zebra: rgba(15, 23, 42, 0.035);
-    --cs-code-hover: rgba(0, 150, 136, 0.11);
+    --reader-nav-bg: #eef2f6;
+    --reader-toc-bg: #f3f6f9;
+    --reader-h2-bg: #f1f5f9;
+    --reader-meta-bg: #f4f7fa;
+    --reader-meta-accent: #64748b;
+    --reader-callout-bg: rgba(0, 150, 136, 0.08);
+    --reader-callout-border: rgba(0, 150, 136, 0.28);
+    --reader-panel-border: #dbe2ea;
+    --reader-toc-hover: rgba(15, 23, 42, 0.06);
+    --reader-toc-active-bg: rgba(0, 150, 136, 0.12);
+    --reader-code-zebra: rgba(15, 23, 42, 0.035);
+    --reader-code-hover: rgba(0, 150, 136, 0.11);
   }
 
   [data-md-color-scheme="slate"] {
-    --cs-nav-bg: #262b36;
-    --cs-toc-bg: #232833;
-    --cs-h2-bg: #262b36;
-    --cs-meta-bg: #262b36;
-    --cs-meta-accent: #94a3b8;
-    --cs-callout-bg: rgba(77, 182, 172, 0.11);
-    --cs-callout-border: rgba(77, 182, 172, 0.32);
-    --cs-panel-border: #343b49;
-    --cs-toc-hover: rgba(255, 255, 255, 0.07);
-    --cs-toc-active-bg: rgba(77, 182, 172, 0.16);
-    --cs-code-zebra: rgba(255, 255, 255, 0.04);
-    --cs-code-hover: rgba(77, 182, 172, 0.15);
+    --reader-nav-bg: #262b36;
+    --reader-toc-bg: #232833;
+    --reader-h2-bg: #262b36;
+    --reader-meta-bg: #262b36;
+    --reader-meta-accent: #94a3b8;
+    --reader-callout-bg: rgba(77, 182, 172, 0.11);
+    --reader-callout-border: rgba(77, 182, 172, 0.32);
+    --reader-panel-border: #343b49;
+    --reader-toc-hover: rgba(255, 255, 255, 0.07);
+    --reader-toc-active-bg: rgba(77, 182, 172, 0.16);
+    --reader-code-zebra: rgba(255, 255, 255, 0.04);
+    --reader-code-hover: rgba(77, 182, 172, 0.15);
   }
 
   /* Crisper sidebar group titles, TOC heading & active links */
@@ -423,7 +423,7 @@
   /* Shared Table of Contents styling (desktop sidebar + mobile slide-in drawer) */
   .md-sidebar--secondary .md-nav__title,
   .md-sidebar--secondary .md-nav__list {
-    background: var(--cs-toc-bg);
+    background: var(--reader-toc-bg);
     box-shadow: none;
   }
 
@@ -434,7 +434,7 @@
     justify-content: space-between;
     padding: 0.1rem 0.5rem 0.45rem;
     margin-bottom: 0.35rem;
-    border-bottom: 1px solid var(--cs-panel-border);
+    border-bottom: 1px solid var(--reader-panel-border);
   }
 
   /* Base TOC link styling & hover pill (override Material's [dir=ltr] padding-left: .6rem) */
@@ -452,7 +452,7 @@
   }
 
   .md-sidebar--secondary .md-nav__link:hover {
-    background-color: var(--cs-toc-hover);
+    background-color: var(--reader-toc-hover);
     color: var(--md-default-fg-color);
   }
 
@@ -481,7 +481,7 @@
   [dir="ltr"] .md-sidebar--secondary [data-md-component="toc"] .md-nav .md-nav__list {
     margin: 0.15rem 0 0.25rem 0.55rem;
     padding-left: 0.45rem;
-    border-left: 1.5px solid var(--cs-panel-border);
+    border-left: 1.5px solid var(--reader-panel-border);
   }
 
   .md-sidebar--secondary [data-md-component="toc"] .md-nav .md-nav__link {
@@ -499,7 +499,7 @@
     color: var(--md-accent-fg-color);
     font-weight: 700;
     opacity: 1;
-    background-color: var(--cs-toc-active-bg);
+    background-color: var(--reader-toc-active-bg);
     border-left-color: var(--md-accent-fg-color);
   }
 
@@ -513,7 +513,7 @@
     gap: 0.3rem;
     margin-top: 0.6rem;
     padding: 0.5rem 0.2rem 0;
-    border-top: 1px solid var(--cs-panel-border);
+    border-top: 1px solid var(--reader-panel-border);
   }
 
   .toc-font-btn {
@@ -524,7 +524,7 @@
     line-height: 1.1;
     color: var(--md-default-fg-color);
     background-color: var(--md-default-bg-color);
-    border: 1px solid var(--cs-panel-border);
+    border: 1px solid var(--reader-panel-border);
     border-radius: 0.28rem;
     cursor: pointer;
     transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
@@ -540,7 +540,7 @@
   .toc-font-btn:hover:not(:disabled) {
     border-color: var(--md-accent-fg-color);
     color: var(--md-accent-fg-color);
-    background-color: var(--cs-toc-active-bg);
+    background-color: var(--reader-toc-active-bg);
   }
 
   .toc-font-btn:disabled {
@@ -567,7 +567,7 @@
     line-height: 1.1;
     color: var(--md-default-fg-color);
     background-color: var(--md-default-bg-color);
-    border: 1px solid var(--cs-panel-border);
+    border: 1px solid var(--reader-panel-border);
     border-radius: 0.28rem;
     cursor: pointer;
     transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
@@ -576,7 +576,7 @@
   .toc-action-btn:hover {
     border-color: var(--md-accent-fg-color);
     color: var(--md-accent-fg-color);
-    background-color: var(--cs-toc-active-bg);
+    background-color: var(--reader-toc-active-bg);
   }
 
   .toc-action-btn svg {
@@ -657,8 +657,8 @@
     height: 100vh;
     height: 100dvh;
     padding: 0;
-    background-color: var(--cs-toc-bg);
-    border-left: 1px solid var(--cs-panel-border);
+    background-color: var(--reader-toc-bg);
+    border-left: 1px solid var(--reader-panel-border);
     box-shadow: -6px 0 24px rgba(0, 0, 0, 0.24);
     visibility: hidden;
     transform: translateX(100%);
@@ -672,14 +672,14 @@
   }
 
   .md-sidebar--secondary .md-sidebar__scrollwrap {
-    --md-default-bg-color: var(--cs-toc-bg);
+    --md-default-bg-color: var(--reader-toc-bg);
     height: 100%;
     margin: 0;
     padding: 0.75rem 0.6rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
-    background-color: var(--cs-toc-bg);
+    background-color: var(--reader-toc-bg);
   }
 
   /* Comfortable thumb-tap sizing inside mobile drawer */
@@ -719,7 +719,7 @@
   }
 
   .toc-close-btn:active {
-    background-color: var(--cs-toc-hover);
+    background-color: var(--reader-toc-hover);
     color: var(--md-default-fg-color);
   }
 
@@ -828,9 +828,9 @@
   }
 
   .md-sidebar--secondary .md-sidebar__scrollwrap {
-    --md-default-bg-color: var(--cs-toc-bg);
-    background-color: var(--cs-toc-bg);
-    border: 1px solid var(--cs-panel-border);
+    --md-default-bg-color: var(--reader-toc-bg);
+    background-color: var(--reader-toc-bg);
+    border: 1px solid var(--reader-panel-border);
     border-radius: 0.45rem;
     padding: 0.55rem 0.4rem 0.45rem;
   }
@@ -861,7 +861,7 @@
     line-height: 1.1;
     color: var(--md-default-fg-color--light);
     background-color: var(--md-default-bg-color);
-    border: 1px solid var(--cs-panel-border);
+    border: 1px solid var(--reader-panel-border);
     border-radius: 0.28rem;
     cursor: pointer;
     transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
@@ -870,28 +870,28 @@
   .toc-width-btn:hover {
     border-color: var(--md-accent-fg-color);
     color: var(--md-accent-fg-color);
-    background-color: var(--cs-toc-active-bg);
+    background-color: var(--reader-toc-active-bg);
   }
 
   .toc-width-btn[aria-pressed="true"] {
     color: var(--md-accent-fg-color);
     border-color: var(--md-accent-fg-color);
-    background-color: var(--cs-toc-active-bg);
+    background-color: var(--reader-toc-active-bg);
     font-weight: 700;
   }
 
   /* Left Navigation panel (desktop only so mobile drawer stays intact) */
   .md-sidebar--primary .md-sidebar__scrollwrap {
-    --md-default-bg-color: var(--cs-nav-bg);
-    background-color: var(--cs-nav-bg);
-    border: 1px solid var(--cs-panel-border);
+    --md-default-bg-color: var(--reader-nav-bg);
+    background-color: var(--reader-nav-bg);
+    border: 1px solid var(--reader-panel-border);
     border-radius: 0.4rem;
     padding: 0.45rem 0.25rem;
   }
 
   .md-sidebar--primary .md-nav__title,
   .md-sidebar--primary .md-nav__list {
-    background: var(--cs-nav-bg);
+    background: var(--reader-nav-bg);
     box-shadow: none;
   }
 

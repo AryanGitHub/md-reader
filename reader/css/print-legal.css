@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Linux & Bash Cheat Sheets — Legal Print / Obsidian PDF Snippet (8.5in x 14in)
+   md-reader — Legal Print / Obsidian PDF Snippet (8.5in x 14in)
    Usage:
-     1. Obsidian: Copy to <Vault>/.obsidian/snippets/cheatsheet-legal.css
+     1. Obsidian: Copy to <Vault>/.obsidian/snippets/print-legal.css
         Enable ONLY this snippet in Settings -> Appearance -> CSS snippets,
         then Export to PDF -> Page size: Legal, Margins: Minimum/Default.
      2. Browser / HTML Print: Link in HTML and print (Ctrl+P) -> Paper: Legal.
@@ -12,7 +12,7 @@
   margin: 10mm 11mm;
 }
 
-/* Explicit page-break divider used across all cheat-sheet .md files */
+/* Explicit page-break divider supported across Markdown files */
 .page-break {
   height: 0;
   margin: 0;
