@@ -12,6 +12,18 @@ Keep your content repositories pure Markdown—without duplicating theme config,
 * **A4 & Legal Print Support:** Dedicated `print-a4.css` (`210mm × 297mm`) and `print-legal.css` (`8.5in × 14in`) stylesheets with `<div class="page-break"></div>` support—also usable standalone as Obsidian PDF export CSS snippets.
 * **Zero-Config Staging:** Automatically discovers content directories, builds naturally sorted sidebars from folders and `# Heading` titles if `nav:` is omitted, and resolves GitHub-native `README.md` / folder links so strict MkDocs builds succeed cleanly.
 
+## Documentation & Step-by-Step Guides
+
+Looking for an easy walkthrough? Check the [`docs/`](docs/README.md) guide folder:
+
+* [Overview & Guide Map](docs/README.md)
+* [1. Quick Start: Publish a Book in 2 Minutes](docs/01_quick_start.md)
+* [2. Organizing Content, Folders & Links](docs/02_organizing_content.md)
+* [3. Configuring `mkdocs.yml` & GitHub Actions](docs/03_configuration.md)
+* [4. Writing, Styling & A4 / Legal Printing](docs/04_writing_and_printing.md)
+* [5. Local Preview & Troubleshooting](docs/05_local_preview_and_troubleshooting.md)
+* [6. How `md-reader` Works Under the Hood](docs/06_how_md_reader_works.md)
+
 ## Quick Start (GitHub Pages in 2 Minutes)
 
 Create a repository containing your Markdown files (at the repo root, inside `docs/`, or grouped into chapter subdirectories) and add the starter files from [`templates/new-book/`](templates/new-book/):
@@ -126,6 +138,7 @@ CLI options for [`scripts/prepare_site.py`](scripts/prepare_site.py):
 md-reader/
 ├── .github/workflows/
 │   └── deploy-book.yml       # Reusable GitHub Actions deploy workflow
+├── docs/                     # Beginner-friendly user guides (previewable with md-reader)
 ├── mkdocs.base.yml           # Shared Material theme, extensions & asset defaults
 ├── reader/
 │   ├── css/
