@@ -49,13 +49,36 @@ IGNORED_TOP_FILES = {
 
 
 def natural_key(name: str) -> list[tuple[int, int | str]]:
-    """Sort names so numeric prefixes like 2_foo come before 10_bar."""
+    """Build a natural sort key so numbered names sort numerically.
+
+    Used by `build_auto_nav()` so chapter files like `2_basics.md` appear
+    before `10_advanced.md` instead of using plain alphabetical order.
+
+    Args:
+        name: File or directory name to sort.
+
+    Returns:
+        A list of `(kind, value)` tuples where numeric segments are compared as
+        integers and text segments are compared case-insensitively.
+    """
     parts = re.split(r"(\d+)", name.lower())
     return [(0, int(p)) if p.isdigit() else (1, p) for p in parts if p]
 
 
 def prettify_name(raw: str) -> str:
-    """Convert a filename or folder name into a readable title."""
+    """Convert a filename or folder name into a human-readable title.
+
+    Used as a fallback label when a Markdown file has no H1 heading, for
+    subdirectory section titles in auto-generated navigation, and as the default
+    `site_name` when `mkdocs.yml` omits one.
+
+    Args:
+        raw: Raw file or directory name (for example, `01_bash_basics.md`).
+
+    Returns:
+        A cleaned title string with underscores/hyphens turned into spaces and
+        any leading numeric prefix preserved as `<number>. <title>`.
+    """
     stem = Path(raw).stem if raw.endswith(".md") else raw
     m = re.match(r"^(\d+)[._\-\s]+(.+)$", stem)
     prefix = f"{m.group(1)}. " if m else ""
@@ -65,7 +88,18 @@ def prettify_name(raw: str) -> str:
 
 
 def extract_h1(md_path: Path) -> str:
-    """Return the first Markdown H1 heading outside fenced code blocks, if any."""
+    """Extract the first Markdown H1 heading from a file for sidebar labels.
+
+    Used by `build_auto_nav()` so navigation entries show readable page titles
+    instead of filenames, while ignoring `#` lines inside fenced code blocks and
+    falling back to `prettify_name()` if no H1 heading is found or readable.
+
+    Args:
+        md_path: Path to the Markdown file to inspect.
+
+    Returns:
+        The cleaned H1 heading text, or a prettified filename fallback.
+    """
     in_fence = False
     try:
         text = md_path.read_text(encoding="utf-8")
@@ -90,7 +124,19 @@ def extract_h1(md_path: Path) -> str:
 
 
 def deep_merge_dict(base: dict, override: dict) -> dict:
-    """Recursively merge dictionaries; override replaces lists and scalars."""
+    """Recursively merge book configuration overrides onto base defaults.
+
+    Used to combine `mkdocs.base.yml` with a book repository's `mkdocs.yml` so
+    nested reader settings (like `theme` or `extra`) are preserved unless the
+    book explicitly overrides those keys. Lists and scalar values are replaced.
+
+    Args:
+        base: Base configuration dictionary (from `mkdocs.base.yml`).
+        override: Book-specific overrides (from the book's `mkdocs.yml`).
+
+    Returns:
+        A new dictionary containing the merged configuration.
+    """
     merged = dict(base)
     for key, val in override.items():
         if isinstance(val, dict) and isinstance(merged.get(key), dict):
@@ -108,7 +154,18 @@ HTML_HREF_RE = re.compile(r"""((?<![\w-])href\s*=\s*)(?:"([^"]*)"|'([^']*)')""",
 
 
 def _is_escaped(text: str, idx: int) -> bool:
-    """Return True if the character at idx is preceded by an odd number of backslashes."""
+    r"""Check whether a character is escaped by preceding backslashes.
+
+    Used when scanning Markdown links so an escaped bang (`\![...](...)`) is
+    still treated as a link rather than an image.
+
+    Args:
+        text: Source text being scanned.
+        idx: Zero-based index of the character to check.
+
+    Returns:
+        True if an odd number of backslashes immediately precede `idx`.
+    """
     backslashes = 0
     pos = idx - 1
     while pos >= 0 and text[pos] == "\\":
@@ -118,7 +175,21 @@ def _is_escaped(text: str, idx: int) -> bool:
 
 
 def _find_closing_backticks(text: str, start: int, tick_len: int) -> int:
-    """Return the index after a closing run of exactly tick_len backticks, or -1."""
+    """Find the end of an inline Markdown code span.
+
+    Used to skip over inline code (such as `` `[Home](index.md)` ``) so
+    example links shown in prose are never rewritten. In Markdown, a code span
+    closes only on a backtick run of the exact same length.
+
+    Args:
+        text: Markdown text chunk being scanned.
+        start: Index immediately after the opening backtick run.
+        tick_len: Number of backticks that opened the code span.
+
+    Returns:
+        Index immediately after the matching closing backticks, or -1 if no
+        matching closing run exists.
+    """
     needle = "`" * tick_len
     pos = start
     while pos < len(text):
@@ -135,7 +206,19 @@ def _find_closing_backticks(text: str, start: int, tick_len: int) -> int:
 
 
 def _find_matching_bracket(text: str, open_idx: int) -> int:
-    """Find the closing ']' matching '[' at open_idx, skipping escapes and code spans."""
+    """Locate the closing `]` for a Markdown link's label text.
+
+    Used before parsing `(url)` so labels containing nested brackets (like
+    `[![badge](img.png)](index.md)`), escaped brackets, or inline code spans
+    are matched accurately.
+
+    Args:
+        text: Markdown text chunk being scanned.
+        open_idx: Index of the opening `'['` character.
+
+    Returns:
+        Index of the matching `']'`, or -1 if the brackets are unclosed.
+    """
     depth = 1
     pos = open_idx + 1
     n = len(text)
@@ -162,7 +245,20 @@ def _find_matching_bracket(text: str, open_idx: int) -> int:
 
 
 def _parse_inline_destination(text: str, open_paren_idx: int) -> tuple[int, int, int, bool] | None:
-    """Parse '(url ...)' starting at open_paren_idx; return (url_start, url_end, after_paren, is_angle)."""
+    """Extract the URL boundaries from an inline Markdown link `(url ...)`.
+
+    Used to replace only the link destination while preserving surrounding
+    whitespace, optional titles (`"title"`), balanced parentheses in filenames,
+    and `<...>` angle-bracket wrapping.
+
+    Args:
+        text: Markdown text chunk being scanned.
+        open_paren_idx: Index of the `'('` immediately following `']'`.
+
+    Returns:
+        A `(url_start, url_end, after_paren, is_angle)` tuple describing the
+        URL slice and closing `')'` offset, or None if not a valid link target.
+    """
     n = len(text)
     pos = open_paren_idx + 1
     while pos < n and text[pos] in " \t\r\n":
@@ -233,7 +329,20 @@ def _parse_inline_destination(text: str, open_paren_idx: int) -> tuple[int, int,
 
 
 def _pick_dir_index(staged_docs: Path, dir_rel: str) -> str | None:
-    """Return 'index.md' or 'README.md' inside dir_rel under staged_docs if present."""
+    """Pick the landing Markdown page inside a staged folder, if present.
+
+    Used when resolving folder links (such as `deep_dive/` or `../`) because
+    GitHub opens a folder's `README.md`/`index.md` automatically while
+    `mkdocs build --strict` warns on bare directory links.
+
+    Args:
+        staged_docs: Root of the staged `docs/` directory.
+        dir_rel: Directory path relative to `staged_docs` (use `"."` for root).
+
+    Returns:
+        POSIX path relative to `staged_docs` for `index.md` or `README.md`,
+        or None if neither file exists in that folder.
+    """
     base = "" if dir_rel in ("", ".") else dir_rel
     for name in ("index.md", "README.md"):
         rel = posixpath.join(base, name) if base else name
@@ -248,7 +357,27 @@ def rewrite_relative_doc_url(
     source_dir_rel: str = ".",
     quote_path: bool = True,
 ) -> str:
-    """Resolve missing index.md/README.md or directory links against staged_docs."""
+    """Resolve `index.md`/`README.md` aliases and folder links against staged files.
+
+    Used across both Markdown page links and manual `nav:` entries so
+    GitHub-native books (linking to `README.md` or `folder/`) and MkDocs-style
+    configs (referencing `index.md`) both pass `mkdocs build --strict`. External
+    URLs, root-relative `/...` paths, pure `#anchors`, and links whose exact
+    target file already exists in `staged_docs` are returned unchanged.
+
+    Args:
+        staged_docs: Root of the staged `docs/` directory.
+        raw_url: Original link or nav target string.
+        source_dir_rel: Directory of the source page relative to `staged_docs`
+            (`"."` for root files and `mkdocs.yml` `nav` entries).
+        quote_path: Whether to percent-encode special characters like spaces in
+            the returned path (True for Markdown links, False for `nav:` paths
+            or `<...>` destinations).
+
+    Returns:
+        The normalized relative URL with any original `?query` and `#anchor`
+        preserved, or `raw_url` unchanged if no alias resolution was needed.
+    """
     if not raw_url or raw_url.startswith(("/", "\\", "#", "?")):
         return raw_url
     scheme, netloc, path, query, anchor = urlsplit(raw_url)
@@ -295,8 +424,22 @@ def rewrite_relative_doc_url(
 
 
 def _rewrite_html_a_tag(tag_text: str, staged_docs: Path, source_dir_rel: str) -> str:
-    """Rewrite href attribute inside an HTML <a ...> opening tag if needed."""
+    """Normalize the `href` attribute inside an inline HTML `<a>` tag.
+
+    Used because MkDocs also checks raw HTML anchor tags during strict link
+    validation. Leaves attributes like `data-href` untouched.
+
+    Args:
+        tag_text: Raw `<a ...>` opening tag text.
+        staged_docs: Root of the staged `docs/` directory.
+        source_dir_rel: Directory of the containing Markdown page relative to
+            `staged_docs`.
+
+    Returns:
+        The `<a ...>` tag with its `href` target normalized if needed.
+    """
     def _replace(match: re.Match[str]) -> str:
+        """Rewrite a matched `href="..."` or `href='...'` attribute value."""
         prefix = match.group(1)
         if match.group(2) is not None:
             quote_ch = '"'
@@ -311,7 +454,22 @@ def _rewrite_html_a_tag(tag_text: str, staged_docs: Path, source_dir_rel: str) -
 
 
 def _rewrite_chunk(chunk: str, staged_docs: Path, source_dir_rel: str) -> str:
-    """Rewrite relative doc links in non-fenced Markdown text, skipping code spans."""
+    """Normalize relative links inside non-fenced Markdown text.
+
+    Used by `rewrite_markdown_links()` on text outside fenced code blocks.
+    Rewrites reference definitions (`[id]: url`), HTML `<a href="...">` tags,
+    and inline `[text](url)` links while skipping inline code spans, HTML
+    comments, `<pre>`/`<code>` blocks, and image syntax (`![alt](src)`).
+
+    Args:
+        chunk: Contiguous Markdown text outside fenced code blocks.
+        staged_docs: Root of the staged `docs/` directory.
+        source_dir_rel: Directory of the source page relative to `staged_docs`.
+
+    Returns:
+        The text chunk with resolvable `index.md`/`README.md` and directory
+        links rewritten.
+    """
     out: list[str] = []
     i = 0
     n = len(chunk)
@@ -414,7 +572,15 @@ def _rewrite_chunk(chunk: str, staged_docs: Path, source_dir_rel: str) -> str:
 
 
 def rewrite_markdown_links(staged_docs: Path) -> None:
-    """Normalize internal links across staged Markdown files against staged_docs."""
+    """Normalize internal links across all staged Markdown files.
+
+    Used right after copying content into `_build/docs` so relative links
+    between `README.md`, `index.md`, and subdirectories match the staged files
+    on disk without altering fenced code blocks or the original book repo.
+
+    Args:
+        staged_docs: Root of the staged `docs/` directory.
+    """
     for md_file in staged_docs.rglob("*.md"):
         try:
             text = md_file.read_text(encoding="utf-8")
@@ -463,7 +629,20 @@ def rewrite_markdown_links(staged_docs: Path) -> None:
 
 
 def normalize_nav_paths(nav_obj, staged_docs: Path):
-    """Resolve index.md/README.md/directory references in manual nav against staged_docs."""
+    """Normalize file references inside a manual `nav:` structure.
+
+    Used when a book's `mkdocs.yml` defines a custom `nav:` whose entries point
+    to `index.md`, `README.md`, or a directory that uses the counterpart name in
+    `staged_docs`.
+
+    Args:
+        nav_obj: Nested `list`, `dict`, or path string from `mkdocs.yml` `nav`.
+        staged_docs: Root of the staged `docs/` directory.
+
+    Returns:
+        A copy of `nav_obj` with resolvable page paths normalized to match the
+        files present in `staged_docs`.
+    """
     if isinstance(nav_obj, list):
         return [normalize_nav_paths(item, staged_docs) for item in nav_obj]
     if isinstance(nav_obj, dict):
@@ -474,7 +653,20 @@ def normalize_nav_paths(nav_obj, staged_docs: Path):
 
 
 def build_auto_nav(docs_dir: Path, rel_dir: Path = Path(".")) -> list:
-    """Build an ordered MkDocs nav list from folders and Markdown files."""
+    """Build an ordered MkDocs `nav` hierarchy from folders and Markdown files.
+
+    Used when the book's `mkdocs.yml` omits `nav:`, allowing repositories of
+    Markdown files and chapter subfolders to get a clean sidebar automatically
+    with `index.md`/`README.md` pinned first as `Overview`.
+
+    Args:
+        docs_dir: Root of the staged `docs/` directory.
+        rel_dir: Subdirectory currently being scanned relative to `docs_dir`.
+
+    Returns:
+        A nested list of `{label: path_or_children}` dicts ready for MkDocs
+        `nav:` configuration.
+    """
     current = docs_dir / rel_dir
     entries: list = []
 
@@ -518,7 +710,19 @@ def build_auto_nav(docs_dir: Path, rel_dir: Path = Path(".")) -> list:
 
 
 def find_source_dir(book_dir: Path, book_cfg: dict) -> Path:
-    """Determine where the book's Markdown content lives."""
+    """Locate the directory containing the book's Markdown files.
+
+    Used so `md-reader` supports both explicit MkDocs `docs_dir` subfolders,
+    conventional `docs/` directories, and root-level Markdown repositories with
+    no extra configuration.
+
+    Args:
+        book_dir: Root path of the book repository.
+        book_cfg: Parsed dictionary from the book's `mkdocs.yml` (if present).
+
+    Returns:
+        Path to the source directory from which content should be copied.
+    """
     configured = book_cfg.get("docs_dir")
     if isinstance(configured, str) and configured not in ("", "."):
         candidate = (book_dir / configured).resolve()
@@ -533,7 +737,17 @@ def find_source_dir(book_dir: Path, book_cfg: dict) -> Path:
 
 
 def copy_book_content(source_dir: Path, staged_docs: Path) -> None:
-    """Copy Markdown files and assets from source_dir into staged_docs."""
+    """Copy book Markdown files and assets into the staging `docs/` directory.
+
+    Used to create a clean temporary workspace for MkDocs without modifying the
+    original book repository. Skips dotfiles, tooling/build folders, root config
+    manifests, and duplicate `README.md` files when `index.md` exists in the
+    same directory (matching MkDocs precedence and avoiding `--strict` errors).
+
+    Args:
+        source_dir: Source directory containing the book's Markdown and assets.
+        staged_docs: Destination `docs/` directory inside the staging output.
+    """
     staged_docs.mkdir(parents=True, exist_ok=True)
     for root, dirnames, filenames in os.walk(source_dir):
         root_path = Path(root)
@@ -578,6 +792,16 @@ def copy_book_content(source_dir: Path, staged_docs: Path) -> None:
 
 
 def main() -> None:
+    """Stage a book repository and generate a merged `_build/mkdocs.yml`.
+
+    CLI entrypoint called both locally and by `.github/workflows/deploy-book.yml`.
+    Parses arguments, resolves `print_size`, copies content and `md-reader`
+    assets, normalizes links, merges `mkdocs.base.yml` with book overrides, and
+    builds or normalizes the sidebar navigation.
+
+    Raises:
+        SystemExit: If `print_size` is invalid or `PyYAML` is unavailable.
+    """
     parser = argparse.ArgumentParser(description="Stage a book repository for md-reader.")
     parser.add_argument("--book-dir", default=".", help="Path to the book/content repository")
     parser.add_argument(
